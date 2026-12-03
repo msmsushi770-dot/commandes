@@ -1,4 +1,4 @@
-const C='cmd-v5';
+const C='cmd-v8';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 // réseau d'abord (prix à jour), cache si hors ligne

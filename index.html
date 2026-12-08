@@ -351,7 +351,7 @@ function applyMissing(){
 }
 function renderViews(){
  const n=Object.values(MISS).filter(d=>d.b===mBranch).length;
- $('#views').innerHTML=(ROLE==='manager'?`<button type="button" data-v="orders" aria-pressed="${view==='orders'}">הזמנות · Commandes</button><button type="button" data-v="missing" aria-pressed="${view==='missing'}">חסרים · Manquants${n?`<b>${n}</b>`:''}</button><button type="button" data-v="hist" aria-pressed="${view==='hist'}">היסטוריה · Historique</button>`:'')+`<a class="eqlink" href="equipe.html">צוות ומשימות · Équipe</a>`+`<button type="button" class="out" id="bOut">יציאה · changer de code</button>`;
+ $('#views').innerHTML=(ROLE==='manager'?`<button type="button" data-v="orders" aria-pressed="${view==='orders'}">הזמנות · Commandes</button><button type="button" data-v="missing" aria-pressed="${view==='missing'}">חסרים · Manquants${n?`<b>${n}</b>`:''}</button><button type="button" data-v="hist" aria-pressed="${view==='hist'}">היסטוריה · Historique</button>`:'')+`<a class="eqlink" href="snifpro/">SnifPro · צוות ומשימות</a>`+`<button type="button" class="out" id="bOut">יציאה · changer de code</button>`;
 }
 function missBox(){const g={};for(const d of Object.values(MISS)){if(LOCK&&d.b!==LOCK)continue;const k=d.b+'|'+d.sup;g[k]=(g[k]||0)+1}
  const ks=Object.keys(g).filter(k=>SUPPLIERS.some(s=>s.id===k.split('|')[1]));if(!ks.length)return '';

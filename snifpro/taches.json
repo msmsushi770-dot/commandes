@@ -1,11 +1,27 @@
 {
   "changements": [
-    {
-      "action": "remplacer",
-      "poste": "cuisine",
-      "moment": "ouverture",
-      "tache": "Allumer friteuse, woks et hotte",
-      "par": ["Allumer les friteuses, les woks et la hotte", "להדליק את הצ׳יפסרים, הווקים והמנדף", "เปิดหม้อทอด กระทะวอก และเครื่องดูดควัน", "Включить фритюрницы, воки и вытяжку"]
-    }
+    {"action": "remplacer", "poste": "cuisine", "moment": "ouverture", "tache": "Allumer friteuse, woks et hotte", "par": ["Allumer les friteuses, les woks et la hotte", "להדליק את הצ׳יפסרים, הווקים והמנדף", "เปิดหม้อทอด กระทะวอก และเครื่องดูดควัน", "Включить фритюрницы, воки и вытяжку"]},
+    {"action": "ajouter", "poste": "salle", "moment": "ouverture", "par": ["Règle du matin : ouvrir, faire la mise en place et nettoyer au moins 30 min avant tout. Pas de sauces tant que ce n'est pas propre", "כלל הבוקר: לפתוח, לעשות הכנה ולנקות לפחות 30 דקות לפני הכל. לא מכינים רטבים לפני שהכל נקי", "กฎตอนเช้า: เปิดร้าน จัดเตรียม และทำความสะอาดอย่างน้อย 30 นาทีก่อนทำอย่างอื่น ห้ามทำซอสจนกว่าจะสะอาด", "Правило утра: открыть, подготовить всё и убирать минимум 30 минут прежде всего. Никаких соусов, пока не чисто"]},
+    {"action": "ajouter", "poste": "salle", "moment": "ouverture", "par": ["Coup de balai dehors, devant le restaurant", "לטאטא בחוץ, מול המסעדה", "กวาดพื้นด้านนอกหน้าร้าน", "Подмести снаружи, перед рестораном"]},
+    {"action": "ajouter", "poste": "salle", "moment": "ouverture", "par": ["Passer un coup sur les banquettes", "לנגב את הספסלים המרופדים", "เช็ดเบาะนั่งยาว", "Протереть диванчики"]},
+    {"action": "ajouter", "poste": "salle", "moment": "ouverture", "par": ["Nettoyer les poteaux et la séparation", "לנקות את העמודים ואת המחיצה", "ทำความสะอาดเสาและฉากกั้น", "Протереть столбы и перегородку"]},
+    {"action": "ajouter", "poste": "salle", "moment": "ouverture", "par": ["Chaises : nettoyer derrière, devant, partout", "כיסאות: לנקות מאחור, מקדימה, בכל מקום", "เก้าอี้: เช็ดด้านหลัง ด้านหน้า ทุกจุด", "Стулья: протереть сзади, спереди, везде"]},
+    {"action": "ajouter", "poste": "salle", "moment": "remplissage", "par": ["Toilettes : remettre le papier pour les mains et le papier toilette", "שירותים: להחזיר נייר לידיים ונייר טואלט", "ห้องน้ำ: เติมกระดาษเช็ดมือและกระดาษชำระ", "Туалеты: пополнить бумагу для рук и туалетную бумагу"]},
+    {"action": "ajouter", "poste": "salle", "moment": "remplissage", "par": ["Vérifier les toilettes toutes les 2 heures", "לבדוק את השירותים כל שעתיים", "ตรวจห้องน้ำทุก 2 ชั่วโมง", "Проверять туалеты каждые 2 часа"]},
+    {"action": "ajouter", "poste": "cuisine", "moment": "remplissage", "par": ["Remettre un rouleau de papier pour les mains à chaque poste", "לשים גליל נייר לידיים בכל עמדה", "วางม้วนกระดาษเช็ดมือไว้ทุกสถานี", "Поставить рулон бумаги для рук на каждой станции"]},
+    {"action": "ajouter", "poste": "sushi", "moment": "remplissage", "par": ["Remettre un rouleau de papier pour les mains à chaque poste", "לשים גליל נייר לידיים בכל עמדה", "วางม้วนกระดาษเช็ดมือไว้ทุกสถานี", "Поставить рулон бумаги для рук на каждой станции"]},
+    {"action": "ajouter", "poste": "cuisine", "moment": "fermeture", "par": ["Préparer les sauces et les remplissages pour le lendemain, quand il y a le temps", "להכין רטבים ומילויים למחר, כשיש זמן", "เตรียมซอสและของเติมสำหรับวันพรุ่งนี้ เมื่อมีเวลา", "Готовить соусы и заготовки на завтра, когда есть время"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Enlever la poussière partout", "לנקות אבק בכל מקום", "ปัดฝุ่นทุกที่", "Убрать пыль везде", "Dimanche"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Nettoyer les grandes vitres extérieures", "לנקות את החלונות הגדולים מבחוץ", "เช็ดกระจกบานใหญ่ด้านนอก", "Помыть большие окна снаружи", "Dimanche, jeudi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Nettoyer les volets", "לנקות את התריסים", "ทำความสะอาดบานเกล็ด/ประตูม้วน", "Помыть ставни", "Lundi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Tiroirs : nettoyer l'intérieur et l'extérieur, puis ranger", "מגירות: לנקות מבפנים ומבחוץ ולסדר", "ลิ้นชัก: ทำความสะอาดด้านในและด้านนอก แล้วจัดให้เรียบร้อย", "Ящики: помыть внутри и снаружи, затем разложить", "Lundi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Nettoyer le petit mur en plastique et les barres en bois", "לנקות את הקיר הקטן מפלסטיק ואת המוטות מעץ", "ทำความสะอาดผนังพลาสติกเตี้ยและราวไม้", "Помыть пластиковую стенку и деревянные перекладины", "Mardi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Étagères : tout enlever, passer un chiffon, remettre en ordre", "מדפים: להוריד הכל, לנגב עם סמרטוט ולסדר בחזרה", "ชั้นวาง: เอาของออกทั้งหมด เช็ดด้วยผ้า แล้วจัดกลับให้เรียบร้อย", "Полки: всё снять, протереть тряпкой, аккуратно разложить", "Mardi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Nettoyer les lampadaires", "לנקות את מנורות העמוד", "ทำความสะอาดโคมไฟตั้งพื้น", "Протереть торшеры", "Mercredi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "semaine", "par": ["Nettoyer le bois de la vitrine à sushi et du bar", "לנקות את העץ של ויטרינת הסושי ושל הבר", "ทำความสะอาดส่วนไม้ของตู้โชว์ซูชิและบาร์", "Протереть дерево витрины для суши и бара", "Mercredi"]},
+    {"action": "ajouter", "poste": "salle", "moment": "mois", "par": ["Toutes les 2 semaines : nettoyer à fond les portes intérieures blanches", "כל שבועיים: ניקוי יסודי לדלתות הפנימיות הלבנות", "ทุก 2 สัปดาห์: ทำความสะอาดประตูสีขาวด้านในอย่างละเอียด", "Каждые 2 недели: тщательно вымыть белые внутренние двери", "Dimanche"]},
+    {"action": "ajouter", "poste": "salle", "moment": "mois", "par": ["Tous les 2-3 mois : nettoyage des canapés par la société, selon leur état", "כל 2-3 חודשים: ניקוי הספות על ידי החברה, לפי המצב שלהן", "ทุก 2-3 เดือน: ให้บริษัทมาทำความสะอาดโซฟา ตามสภาพ", "Каждые 2-3 месяца: чистка диванов фирмой, по их состоянию"]},
+    {"action": "ajouter", "poste": "cuisine", "moment": "semaine", "par": ["Frigo des sauces : sortir les grilles et les laver", "מקרר הרטבים: להוציא את הרשתות ולשטוף אותן", "ตู้เย็นซอส: เอาตะแกรงออกมาล้าง", "Холодильник соусов: вынуть решётки и помыть", "Jeudi"]},
+    {"action": "remplacer", "poste": "salle", "moment": "semaine", "tache": "Toutes les 2 semaines : déplacer les canapés et nettoyer derrière", "par": ["Toutes les 2 semaines : tirer les banquettes, nettoyer dessous et derrière", "כל שבועיים: להזיז את הספות ולנקות מתחת ומאחוריהן", "ทุก 2 สัปดาห์: ดึงเบาะนั่งยาวออก ทำความสะอาดด้านล่างและด้านหลัง", "Каждые 2 недели: отодвинуть диванчики, помыть под ними и за ними", "Mercredi"]}
   ]
 }

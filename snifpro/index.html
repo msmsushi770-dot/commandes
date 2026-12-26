@@ -287,8 +287,35 @@ const ENC=[{"s":"qfXktEo87rtv+oEfYWiXZQ==","i":"GNR4u03suH2e1Jue","d":"d6X26g3Sh
 if(typeof claude==='undefined')window.claude={use:async()=>null};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dec(code,E){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.i)},key,b64(E.d)))}
+/* Liste de tâches modifiable : lue dans taches.json à chaque ouverture (remplacer / ajouter / supprimer). */
+const T_KEY='sbv-taches';let T_RAW='';
+const tHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+const tOk=s=>{const o=JSON.parse(s);if(!o||!Array.isArray(o.changements))throw new Error('format');return s};
+async function tFetch(){const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);try{const r=await fetch('taches.json',{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error(r.status);const s=tOk(await r.text());try{localStorage.setItem(T_KEY,s)}catch(e){}return s}finally{clearTimeout(t)}}
+async function tLoad(){try{return await tFetch()}catch(e){try{return tOk(localStorage.getItem(T_KEY)||'')}catch(e2){return ''}}}
+window.sbvTaches=P=>{if(!T_RAW)return;const str=a=>Array.isArray(a)&&a.length>=4&&a.slice(0,4).every(x=>typeof x==='string'&&x.trim());
+ for(const c of JSON.parse(T_RAW).changements){try{const l=P[c.poste]&&P[c.poste][c.moment];if(!Array.isArray(l))throw 0;
+  const i=c.tache?l.findIndex(a=>a[0]===c.tache):-1;
+  if(c.action==='remplacer'){if(i<0||!str(c.par))throw 0;const n=l[i].slice();c.par.forEach((v,k)=>n[k]=v);l[i]=n}
+  else if(c.action==='ajouter'){if(!str(c.par))throw 0;if(!l.some(a=>a[0]===c.par[0]))l.push(c.par.slice())}
+  else if(c.action==='supprimer'){if(i<0)throw 0;l.splice(i,1)}
+  else throw 0}catch(e){console.warn('taches.json : changement ignoré',JSON.stringify(c))}}};
+/* Mise à jour de la liste sur le téléphone : garde coches, photos, heures réglées à la main, tâches perso et suppressions. */
+const tFr=x=>typeof x.t==='string'?x.t:x.t.fr,tKey=x=>x.snif+'|'+x.role+'|'+x.kind+'|'+tFr(x),tMap=l=>Object.fromEntries(l.map(g=>[tKey(g),g.h||'']));
+let T_BASE=null;
+window.sbvBase=l=>{T_BASE=tMap(l)};
+window.sbvMig=(S,PV,gen,uid)=>{const g0=gen(),now=tMap(g0),ok=T_BASE&&Array.isArray(S.tasks)&&String(S._pv||'').split('+')[0]===PV.split('+')[0];
+ if(!ok){S._gen=now;return false}
+ const old=S._gen||T_BASE,om=new Map(S.tasks.map(x=>[tKey(x),x])),used=new Set(),out=[];
+ for(const g of g0){const k=tKey(g),o=om.get(k);
+  if(o){used.add(o);out.push({...o,t:g.t,h:old[k]===undefined||old[k]===(g.h||'')?o.h:g.h,photo:g.photo})}
+  else if(!(k in old))out.push({...g,id:'g'+uid()})}
+ S.tasks.forEach(o=>{if(!used.has(o)&&!/^((bv|hh)_|g)/.test(o.id)&&o.role!=='machsan')out.push(o)});
+ S.tasks=out;S._gen=now;S._pv=PV;return true};
+const tPatch=txt=>{const r=txt.replace(/const PV=(['"])([^'"]*)\1;/,(m,q,v)=>'window.sbvBase(genTasks());window.sbvTaches(POSTES);const PV='+q+v+(T_RAW?'+'+tHash(T_RAW):'')+q+';');return r===txt?txt:r.replace('if(S._pv!==PV){','if(S._pv!==PV&&!window.sbvMig(S,PV,genTasks,uid)){')};
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||document.getElementById('lock'))return;try{const s=await tFetch();const a=document.activeElement;if(s!==T_RAW&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))location.reload()}catch(e){}});
 async function unlock(code){let txt=null;for(const E of ENC){try{txt=await dec(code,E);break}catch(e){}}if(txt==null)throw new Error('bad');
- const sc=document.createElement('script');sc.textContent=txt;document.body.appendChild(sc);document.getElementById('lock').remove()}
+ const sc=document.createElement('script');T_RAW=await tLoad();sc.textContent=tPatch(txt);document.body.appendChild(sc);document.getElementById('lock').remove()}
 async function tryCode(code,quiet){try{await unlock(code);try{localStorage.setItem('sbv-code',code)}catch(e){}document.cookie='sbvk='+code+';path=/;max-age=31536000;SameSite=Lax';}catch(e){if(!quiet)document.getElementById('lockErr').textContent='קוד שגוי · Code incorrect'}}
 document.getElementById('lockBtn').onclick=()=>tryCode(document.getElementById('lockCode').value.trim());
 document.getElementById('lockCode').onkeydown=e=>{if(e.key==='Enter')tryCode(e.target.value.trim())};

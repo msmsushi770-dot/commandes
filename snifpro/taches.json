@@ -1,0 +1,11 @@
+{
+  "changements": [
+    {
+      "action": "remplacer",
+      "poste": "cuisine",
+      "moment": "ouverture",
+      "tache": "Allumer friteuse, woks et hotte",
+      "par": ["Allumer les friteuses, les woks et la hotte", "להדליק את הצ׳יפסרים, הווקים והמנדף", "เปิดหม้อทอด กระทะวอก และเครื่องดูดควัน", "Включить фритюрницы, воки и вытяжку"]
+    }
+  ]
+}
